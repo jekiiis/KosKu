@@ -1,0 +1,78 @@
+# Python bytecode
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+*$py.class
+
+# Virtual environment
+.venv/
+venv/
+env/
+ENV/
+env.bak/
+venv.bak/
+
+# Environment variables, token, dan kredensial lokal
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+id_rsa*
+credentials.json
+token.json
+secrets.json
+
+# Dokumen tugas, presentasi, dan spreadsheet
+*.pdf
+*.doc
+*.docx
+*.odt
+*.rtf
+*.ppt
+*.pptx
+*.xls
+*.xlsx
+
+# Jejak AI yang tidak diperlukan aplikasi
+.opencode/
+.openai/
+.claude/
+.cursor/
+.windsurf/
+.aider/
+.github/copilot-instructions.md
+AGENTS.md
+CLAUDE.md
+.cursorrules
+.windsurfrules
+prompt*.txt
+prompt*.md
+*prompt*.txt
+*prompt*.md
+*ai-prompt*
+*ai-chat*
+*chat-history*
+*conversation*
+*ai-notes*
+*generated-by-ai*
+
+# Log dan file sementara
+*.log
+*.tmp
+*.temp
+*.bak
+*.orig
+*.rej
+*.swp
+*.swo
+*~
+.DS_Store
+Thumbs.db
+
+# Cache pengujian / tooling
+.pytest_cache/
+.mypy_cache/
+.coverage
+htmlcov/

@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>KosKu - Sistem Manajemen Kos</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231E3A8A'/%3E%3Ctext x='32' y='44' font-size='40' font-family='Arial' font-weight='bold' fill='white' text-anchor='middle'%3EK%3C/text%3E%3C/svg%3E" />
+
+  <!-- Font sesuai identitas visual Tugas 11 -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <!-- ===================== AUTH: LOGIN & REGISTER ===================== -->
+  <section id="authView" class="auth-wrapper">
+    <div class="auth-card">
+      <div class="auth-brand">
+        <div class="brand-mark">K</div>
+        <div>
+          <h1>KosKu</h1>
+          <p>Sistem Manajemen Kos &amp; Asrama</p>
+        </div>
+      </div>
+
+      <!-- LOGIN -->
+      <div id="loginPanel">
+        <h2 class="auth-title">Selamat datang kembali</h2>
+        <p class="auth-subtitle">Masuk untuk mengelola kamar, penghuni, dan pembayaran.</p>
+
+        <form id="loginForm" class="form-stack">
+          <div class="form-group">
+            <label for="loginEmail">Email</label>
+            <input id="loginEmail" type="email" placeholder="nama@email.com" autocomplete="username" required />
+          </div>
+          <div class="form-group">
+            <label for="loginPassword">Password</label>
+            <input id="loginPassword" type="password" placeholder="Masukkan password" autocomplete="current-password" required />
+          </div>
+          <button id="loginBtn" type="submit" class="btn btn-primary btn-block">Masuk</button>
+        </form>
+
+        <p class="auth-switch">
+          Belum punya akun?
+          <button id="showRegisterBtn" type="button" class="link-btn">Daftar sekarang</button>
+        </p>
+
+        <div class="demo-hint">
+          <strong>Akun demo:</strong>
+          <span>Penghuni: andi@kosku.test / password diatur melalui environment variable backend.</span>
+          <span>Admin: kredensial diatur melalui environment variable backend.</span>
+        </div>
+      </div>
+
+      <!-- REGISTER -->
+      <div id="registerPanel" class="hidden">
+        <h2 class="auth-title">Buat akun baru</h2>
+        <p class="auth-subtitle">Daftar sebagai penghuni untuk melihat tagihan Anda.</p>
+
+        <form id="registerForm" class="form-stack">
+          <div class="form-group">
+            <label for="registerName">Nama lengkap</label>
+            <input id="registerName" type="text" placeholder="Nama lengkap" required />
+          </div>
+          <div class="form-group">
+            <label for="registerEmail">Email</label>
+            <input id="registerEmail" type="email" placeholder="nama@email.com" required />
+          </div>
+          <div class="form-group">
+            <label for="registerPassword">Password</label>
+            <input id="registerPassword" type="password" placeholder="Minimal 6 karakter" minlength="6" required />
+          </div>
+          <button id="registerBtn" type="submit" class="btn btn-primary btn-block">Daftar</button>
+        </form>
+
+        <p class="auth-switch">
+          Sudah punya akun?
+          <button id="showLoginBtn" type="button" class="link-btn">Kembali ke login</button>
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== DASHBOARD ===================== -->
+  <section id="dashboardView" class="dashboard hidden">
+    <aside id="sidebar" class="sidebar">
+      <div class="sidebar-brand">
+        <div class="brand-mark">K</div>
+        <div>
+          <strong>KosKu</strong>
+          <small>Manajemen Kos</small>
+        </div>
+      </div>
+
+      <nav class="sidebar-nav">
+        <p class="nav-label">MENU UTAMA</p>
+        <button type="button" class="nav-item active" data-view="dashboard">
+          <span class="nav-icon">▦</span><span>Ringkasan</span>
+        </button>
+        <button type="button" class="nav-item" data-view="rooms">
+          <span class="nav-icon">▤</span><span>Kamar</span>
+        </button>
+        <button type="button" class="nav-item" data-view="tenants">
+          <span class="nav-icon">♙</span><span>Penghuni</span>
+        </button>
+        <button type="button" class="nav-item" data-view="payments">
+          <span class="nav-icon">₹</span><span>Pembayaran</span>
+        </button>
+
+        <p class="nav-label">LAPORAN</p>
+        <button type="button" class="nav-item" data-view="overdue">
+          <span class="nav-icon">!</span><span>Tunggakan</span>
+        </button>
+        <button type="button" class="nav-item" data-view="income">
+          <span class="nav-icon">↗</span><span>Pendapatan</span>
+        </button>
+        <button type="button" class="nav-item tenant-only hidden" data-view="tenant">
+          <span class="nav-icon">⌂</span><span>Tagihan Saya</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="user-box">
+          <div id="userAvatar" class="avatar">A</div>
+          <div class="user-meta">
+            <strong id="userName">-</strong>
+            <small id="userRole">-</small>
+          </div>
+        </div>
+        <button id="logoutBtn" type="button" class="btn btn-ghost btn-block">Keluar</button>
+      </div>
+    </aside>
+
+    <div class="dashboard-main">
+      <header class="topbar">
+        <button id="menuToggle" type="button" class="menu-toggle" aria-label="Buka menu">☰</button>
+        <div>
+          <h2 id="pageTitle">Ringkasan</h2>
+          <p id="pageSubtitle">Seluruh data berasal dari API backend KosKu.</p>
+        </div>
+        <div class="topbar-right">
+          <span id="apiStatus" class="api-status">API: tersambung</span>
+        </div>
+      </header>
+
+      <main id="content" class="content"></main>
+    </div>
+  </section>
+
+  <!-- ===================== OVERLAY & MODAL ===================== -->
+  <div id="loadingOverlay" class="loading-overlay hidden">
+    <div class="spinner"></div>
+    <span>Memuat data...</span>
+  </div>
+
+  <div id="toastContainer" class="toast-container"></div>
+  <div id="modalRoot"></div>
+
+  <!-- Untuk deploy, sisipkan di sini:
+       <script>window.KOSKU_API_URL = 'https://<backend-url>';</script>
+       sebelum config.js. config.js menyediakan fallback lokal. -->
+  <script src="js/config.js"></script>
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>
