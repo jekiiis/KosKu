@@ -1,4 +1,4 @@
- 
+
 name: Build and deploy KosKu to Azure Web App
 
 on:
@@ -18,15 +18,14 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Set up Python
-        uses: actions/setup-python@v5
-        with:
-          python-version: '3.12'
-
-      - name: Install backend dependencies
+      # Oryx di Azure yang menginstall dependency dari requirements.txt di root.
+      # Pip install di runner tidak ikut terkirim, jadi tidak dilakukan di sini.
+      - name: Verify deployment structure
         run: |
-          python -m pip install --upgrade pip
-          pip install -r backend/requirements.txt
+          test -f requirements.txt
+          test -f backend/requirements.txt
+          test -f backend/app.py
+          test -f backend/store.py
 
       - name: Deploy to Azure Web App
         uses: azure/webapps-deploy@v3

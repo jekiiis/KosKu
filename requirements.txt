@@ -1,0 +1,5 @@
+# Dependensi backend KosKu untuk Azure App Service (Oryx membaca file root ini).
+# Samakan dengan backend/requirements.txt yang dipakai untuk pengembangan lokal.
+Flask==3.1.3
+flask-cors==6.0.5
+gunicorn==23.0.0

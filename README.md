@@ -2,7 +2,7 @@
 
 KosKu adalah aplikasi web manajemen kos berbasis REST API. Backend dibangun dengan Flask dan menyimpan seluruh data di memori (`list`/`dict` Python), sehingga **tidak menggunakan database**. Frontend memakai HTML, CSS, dan JavaScript modular tanpa framework.
 
-> Catatan: dokumen ini hanya berisi persiapan konfigurasi dan cara menjalankan aplikasi secara lokal. Deployment ke Render/AWS belum dilakukan.
+> Catatan: backend saat ini di-deploy ke Azure App Service (`kosku-backend-jek`). Konfigurasi Render di bawah hanya dokumentasi cadangan; AWS tidak dipakai.
 
 ## Teknologi
 
@@ -97,6 +97,24 @@ Untuk mengarahkan frontend ke backend lain (misalnya saat deploy), sisipkan bari
 
 `config.js` tidak akan menimpa nilai yang sudah diset lebih awal. Semua modul lain membaca alamat API dari `window.KOSKU_API_URL`.
 
+## Deploy ke Azure App Service (aktif)
+
+- Web App: `kosku-backend-jek`, Linux, Python 3.12, App Service Plan Free F1.
+- Root aplikasi: akar repository.
+- `requirements.txt` **harus ada di root repository** agar Oryx menginstall Flask, flask-cors, dan Gunicorn. `backend/requirements.txt` tetap dipakai untuk pengembangan lokal.
+- App setting wajib: `SCM_DO_BUILD_DURING_DEPLOYMENT = 1`. Tanpa ini, build automation untuk ZIP deploy tidak jalan dan dependency tidak terinstall.
+- Startup Command:
+
+```text
+gunicorn --chdir backend app:app --bind 0.0.0.0 --workers 1 --timeout 120
+```
+
+- Environment variables di Azure: `KOSKU_ADMIN_EMAIL`, `KOSKU_ADMIN_PASSWORD`, `KOSKU_TENANT_PASSWORD`, dan opsional `KOSKU_CORS_ORIGINS`. Nilainya tidak boleh ditulis ke repository.
+- Endpoint pengecekan backend: `GET /` mengembalikan JSON `{"app": "KosKu Backend", ...}` dengan HTTP 200.
+- Frontend **tidak** di-host di Web App ini. Untuk memakainya, jalankan folder `frontend/` dengan static server dan set `window.KOSKU_API_URL` ke URL backend Azure.
+
+Jika perlu melihat error startup di Log stream Azure, tambahkan `--access-logfile - --error-logfile -` pada Startup Command di portal.
+
 ## Konfigurasi Render (persiapan saja)
 
 ### Backend Web Service
@@ -133,6 +151,7 @@ Gunicorn ditujukan untuk lingkungan Linux seperti Render. Di Windows, untuk peng
 | `KOSKU_CORS_ORIGINS` | Ya untuk deploy | Daftar origin frontend yang diizinkan, dipisah koma. Contoh bentuk: `https://<frontend-host>,https://<frontend-host-alt>`. Kosongkan tidak disarankan di produksi. |
 | `KOSKU_ADMIN_EMAIL` | Ya | Email untuk akun Admin demo. Isi di dashboard Render, jangan ditulis di source atau README. |
 | `KOSKU_ADMIN_PASSWORD` | Ya | Password untuk akun Admin demo. Isi di dashboard Render, jangan ditulis di source atau README. |
+| `KOSKU_TENANT_PASSWORD` | Ya | Password untuk akun Penghuni demo. Isi di dashboard Render, jangan ditulis di source atau README. |
 
 Nilai default CORS untuk pengembangan lokal adalah `http://127.0.0.1:8080` dan `http://localhost:8080`. Untuk produksi, ganti seluruhnya dengan origin frontend Render Anda.
 
