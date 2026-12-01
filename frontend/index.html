@@ -158,9 +158,10 @@
   <div id="toastContainer" class="toast-container"></div>
   <div id="modalRoot"></div>
 
-  <!-- Untuk deploy, sisipkan di sini:
-       <script>window.KOSKU_API_URL = 'https://<backend-url>';</script>
-       sebelum config.js. config.js menyediakan fallback lokal. -->
+  <!-- Konfigurasi backend production Azure. Harus dimuat sebelum config.js. -->
+  <script>
+    window.KOSKU_API_URL = 'https://kosku-backend-jek-h6hxd4hkfagahjat.indonesiacentral-01.azurewebsites.net';
+  </script>
   <script src="js/config.js"></script>
   <script type="module" src="js/app.js"></script>
 </body>
